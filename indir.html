@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sirra'yı indir</title>
+<meta name="description" content="Sirra: anonim sohbet ve flört uygulaması. Aranızda olan, aranızda kalır.">
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{background:#07070C;color:#F6F4FF;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+       background-image:radial-gradient(120% 60% at 50% 0%,rgba(255,45,111,.28),transparent 60%),radial-gradient(90% 50% at 50% 100%,rgba(139,92,246,.28),transparent 70%)}
+  main{max-width:360px;width:100%}
+  .logo{font-size:56px;font-weight:900;letter-spacing:-1px;color:#FF2D6F;text-shadow:0 0 30px rgba(255,45,111,.55)}
+  h1{margin-top:14px;font-size:22px;font-weight:800}
+  p{margin-top:8px;color:#B9B5CC;font-size:15px;line-height:1.45}
+  .btn{display:block;margin-top:28px;padding:16px 20px;border-radius:999px;font-weight:800;font-size:17px;color:#fff;text-decoration:none;
+       background:linear-gradient(90deg,#FF2D6F,#FF7A2F);box-shadow:0 10px 30px rgba(255,45,111,.35)}
+  .note{margin-top:18px;font-size:13px;color:#8D89A3}
+  .ios{display:none;margin-top:28px;padding:16px;border-radius:16px;background:rgba(255,255,255,.06);color:#F6F4FF;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">sirra</div>
+  <h1>Aranızda olan, aranızda kalır.</h1>
+  <p>Anonim sohbet ve flört uygulaması.</p>
+
+  <a id="play" class="btn" href="https://play.google.com/store/apps/details?id=com.sirra.app&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dbio">Google Play’den indir</a>
+  <div id="ios" class="ios">🍏 iPhone sürümü çok yakında.<br>Haberdar olmak için Instagram'da <b>@sirraapp</b>'i takip et.</div>
+
+  <p class="note" id="hint">Play Store açılmazsa sağ üstteki ⋮ menüsünden “Tarayıcıda aç”ı seç.</p>
+</main>
+<script>
+  (function () {
+    var ua = navigator.userAgent || "";
+    var web = "https://play.google.com/store/apps/details?id=com.sirra.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dbio";
+    if (/iPhone|iPad|iPod/i.test(ua)) {
+      document.getElementById("ios").style.display = "block";
+      document.getElementById("play").style.display = "none";
+      document.getElementById("hint").style.display = "none";
+      return;
+    }
+    if (/Android/i.test(ua)) {
+      // Opens the Play Store app directly; falls back to the web page if it can't.
+      var intent = "intent://details?id=com.sirra.app&referrer=utm_source%3Dinstagram%26utm_medium%3Dbio" +
+        "#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+      document.getElementById("play").href = intent;
+      setTimeout(function () { window.location.href = intent; }, 300);
+    } else {
+      document.getElementById("hint").style.display = "none";
+    }
+  })();
+</script>
+</body>
+</html>
